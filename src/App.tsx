@@ -5,6 +5,7 @@ import StageDetail from './pages/StageDetail'
 import Bookmarks from './pages/Bookmarks'
 import ProgressPage from './pages/ProgressPage'
 import ConsultantPage from './pages/ConsultantPage'
+import CeoPage from './pages/CeoPage'
 import { useProgress } from './hooks/useProgress'
 import { createContext, useContext } from 'react'
 import type { BookmarkItem, NoteItem, ProgressData } from './types'
@@ -27,7 +28,6 @@ export const useAppContext = () => useContext(AppContext)
 
 export default function App() {
   const progressUtils = useProgress()
-
   return (
     <AppContext.Provider value={progressUtils}>
       <Routes>
@@ -37,6 +37,7 @@ export default function App() {
           <Route path="bookmarks" element={<Bookmarks />} />
           <Route path="progress" element={<ProgressPage />} />
           <Route path="consultant" element={<ConsultantPage />} />
+          <Route path="ceo" element={<CeoPage />} />
         </Route>
       </Routes>
     </AppContext.Provider>
